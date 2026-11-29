@@ -6,7 +6,7 @@
 
 A modern streetwear e-commerce experience inspired by contemporary urban fashion and Gen Z trends.
 
-**[🌐 Live Demo](https://oblique-street-wear.netlify.app/)** · **[Source Code](https://github.com/Tayssir304/oblique-streetwear-store)**
+**[🌐 Live Demo](https://oblique-street-wear.netlify.app/)**
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
@@ -110,7 +110,7 @@ oblique-streetwear-store/
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Tayssir304/oblique-streetwear-store.git
+   git clone <repository-url>
    cd oblique-streetwear-store
    ```
 
@@ -185,7 +185,4 @@ To create a modern online clothing store experience focused on contemporary stre
 
 ## Authors
 
-OBLIQUE was conceived and is built by:
-
-- **Tayssir** — [@Tayssir304](https://github.com/Tayssir304)
-- **Mohanned Bouabid** — [@mohannedbouabid-05](https://github.com/mohannedbouabid-05)
+Created and maintained by the OBLIQUE team.
