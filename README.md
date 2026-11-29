@@ -53,15 +53,15 @@ The storefront is deployed on Netlify: **[oblique-street-wear.netlify.app](https
 
 **Hero: Interactive 3D product carousel**
 
-![OBLIQUE hero with 3D carousel](C:\Users\MSI\Pictures\Screenshots\clothes1)
+![OBLIQUE hero with 3D carousel](docs/screenshots/clothes1.png)
 
 **Drop 04 full collection: search, sorting and category filters**
 
-![OBLIQUE full collection](docs/screenshots/collection.png)
+![OBLIQUE full collection](docs/screenshots/clothes2.png)
 
 **Product cards: color options and Add to Bag**
 
-![OBLIQUE product cards](docs/screenshots/product-cards.png)
+![OBLIQUE product cards](docs/screenshots/clothes3.png)
 
 ## Features
 
@@ -78,11 +78,11 @@ The storefront is deployed on Netlify: **[oblique-street-wear.netlify.app](https
 
 ## Tech Stack
 
-| Layer    | Technologies                                  |
-| -------- | --------------------------------------------- |
+| Layer    | Technologies                                |
+| -------- | ------------------------------------------- |
 | Frontend | React, TypeScript, Tailwind CSS, Vite, Motion |
-| Backend  | PHP, PDO                                      |
-| Database | MySQL                                         |
+| Backend  | PHP, PDO                                    |
+| Database | MySQL                                       |
 
 ## Project Structure
 
