@@ -53,7 +53,7 @@ The storefront is deployed on Netlify: **[oblique-street-wear.netlify.app](https
 
 **Hero: Interactive 3D product carousel**
 
-![OBLIQUE hero with 3D carousel](docs/screenshots/hero-carousel.png)
+![OBLIQUE hero with 3D carousel](C:\Users\MSI\Pictures\Screenshots\clothes1)
 
 **Drop 04 full collection: search, sorting and category filters**
 
