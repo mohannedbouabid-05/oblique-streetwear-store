@@ -132,38 +132,6 @@ oblique-streetwear-store/
    npm run build
    ```
 
-## Database Setup
-
-1. Create a MySQL database named `oblique_store`.
-2. Import `database/schema.sql`.
-3. Create an application user in phpMyAdmin's SQL tab. Replace the placeholder with a unique, strong password:
-
-   ```sql
-   CREATE USER 'oblique_app'@'127.0.0.1' IDENTIFIED BY 'replace-with-a-strong-password';
-   GRANT SELECT, INSERT ON oblique_store.* TO 'oblique_app'@'127.0.0.1';
-   ```
-
-4. In PowerShell, set the database credentials in your Windows user environment:
-
-   ```powershell
-   [Environment]::SetEnvironmentVariable('OBLIQUE_DB_USER', 'oblique_app', 'User')
-   [Environment]::SetEnvironmentVariable('OBLIQUE_DB_PASSWORD', 'replace-with-a-strong-password', 'User')
-   $env:OBLIQUE_DB_USER = 'oblique_app'
-   $env:OBLIQUE_DB_PASSWORD = 'replace-with-a-strong-password'
-   ```
-
-5. Start the PHP API from the project root:
-
-   ```powershell
-   C:\xampp\php\php.exe -S 127.0.0.1:8000 -t .
-   ```
-
-6. In a separate terminal, start the storefront with `npm run dev` and open the URL printed by Vite.
-
-The API requires `OBLIQUE_DB_USER` and `OBLIQUE_DB_PASSWORD`. **Never commit database credentials.**
-
-To verify the connection, open [http://127.0.0.1:8000/api/health.php](http://127.0.0.1:8000/api/health.php).
-
 ## Deployment
 
 The PHP API and XAMPP database are intended for **local development only**. Vercel cannot reach a MySQL server running on your computer, so online checkout requires a hosted API and database. Do not expose XAMPP directly to the internet.
