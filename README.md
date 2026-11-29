@@ -102,6 +102,8 @@ The API requires `OBLIQUE_DB_USER` and `OBLIQUE_DB_PASSWORD`; do not commit data
 
 The PHP API and XAMPP database are for local development. Vercel cannot reach MySQL on your computer. Online checkout requires a hosted API and database; do not expose XAMPP directly to the internet.
 
+Netlify security response headers are configured in `netlify.toml` and apply to deployed responses.
+
 ## Project Goal
 
 To create a modern online clothing store experience with a focus on contemporary streetwear, interactive product presentation and a simplified shopping journey.
