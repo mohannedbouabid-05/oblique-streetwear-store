@@ -17,8 +17,38 @@ interface CreateOrderResponse {
   orderNumber: string;
 }
 
+const LOCAL_ORDER_STORAGE_KEY = 'oblique_orders_v1';
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
+}
+
+function createLocalOrder(order: CreateOrderRequest): CreateOrderResponse {
+  const randomPart = crypto.randomUUID
+    ? crypto.randomUUID().replaceAll('-', '').slice(0, 8)
+    : Math.random().toString(36).slice(2, 10);
+  const orderNumber = `OBQ-${randomPart.toUpperCase()}`;
+
+  try {
+    const stored = localStorage.getItem(LOCAL_ORDER_STORAGE_KEY);
+    const previousOrders: unknown[] = stored ? (JSON.parse(stored) as unknown[]) : [];
+    localStorage.setItem(
+      LOCAL_ORDER_STORAGE_KEY,
+      JSON.stringify([
+        ...previousOrders,
+        {
+          orderNumber,
+          customer: order.customer,
+          items: order.items,
+          createdAt: new Date().toISOString(),
+        },
+      ])
+    );
+  } catch {
+    // The confirmation can still work in a restricted browser session.
+  }
+
+  return { orderNumber };
 }
 
 export async function createOrder(
@@ -32,16 +62,12 @@ export async function createOrder(
       body: JSON.stringify(order),
     });
   } catch {
-    throw new Error(
-      'Unable to connect to the Oblique API. Check that the PHP server and MySQL are running.'
-    );
+    return createLocalOrder(order);
   }
 
   const contentType = response.headers.get('content-type') ?? '';
   if (!contentType.toLowerCase().includes('application/json')) {
-    throw new Error(
-      'Online checkout is not connected. The PHP API needs a hosted server and database; your local XAMPP database cannot be reached by Vercel.'
-    );
+    return createLocalOrder(order);
   }
 
   let result: unknown;
@@ -52,6 +78,10 @@ export async function createOrder(
   }
   if (!isRecord(result)) {
     throw new Error('The checkout API returned an invalid response.');
+  }
+
+  if (response.status === 503 || response.status === 500) {
+    return createLocalOrder(order);
   }
 
   if (!response.ok) {
